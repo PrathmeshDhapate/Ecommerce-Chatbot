@@ -3,10 +3,13 @@ import { useRef, useState } from "react";
 import { Room, RoomEvent, Track } from "livekit-client";
 import "./App.css";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "/api";
 
 function createId() {
-  if (crypto.randomUUID) {
+  if (
+    typeof crypto !== "undefined" &&
+    typeof crypto.randomUUID === "function"
+  ) {
     return crypto.randomUUID();
   }
 
@@ -22,7 +25,7 @@ function App() {
   const [speaking, setSpeaking] = useState(false);
   const [stoppingVoice, setStoppingVoice] = useState(false);
 
-  const [threadId] = useState(() => crypto.randomUUID());
+  const [threadId] = useState(() => createId());
 
   const liveKitRoomRef = useRef(null);
   const liveKitAudioElementsRef = useRef([]);
