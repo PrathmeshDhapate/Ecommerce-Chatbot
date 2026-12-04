@@ -6,7 +6,11 @@ import "./App.css";
 const API_URL = "http://127.0.0.1:8000";
 
 function createId() {
-  return crypto.randomUUID();
+  if (crypto.randomUUID) {
+    return crypto.randomUUID();
+  }
+
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 function App() {
